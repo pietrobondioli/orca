@@ -111,7 +111,7 @@ ${dispatchIdentityLines(params)}
 The coordinator cannot see this ${surface}. Reach it with the \`${cli} orchestration\` commands
 below, and message it only to ask, report a blocker, or finish; it needs no progress updates
 unless the task asks (send = always wakes the recipient; task-update --note = passive, never wakes).
-${windowsSandboxLine(cli, params.runsOnNativeWindows)}Do only this task, yourself: no subagents or helper workers unless the task asks.
+${windowsSandboxLine(cli, params.runsOnNativeWindows)}Do only this task. Break it into pieces and delegate them to your agent's own subagents (OMP: \`task\` for implementation slices, \`scout\` for read-only research, \`sonic\` for mechanical edits, \`reviewer\` for review). Do not start helper workers (Orca worktrees) unless the task asks.
 Terminals you open with \`${cli} terminal create\` or \`split\` close with this worker; add --keep-open to one the user keeps.
 
 === CLI COMMANDS ===
