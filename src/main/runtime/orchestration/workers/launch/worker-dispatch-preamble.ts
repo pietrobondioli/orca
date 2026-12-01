@@ -113,7 +113,7 @@ The coordinator cannot see this ${surface}. Reach it with the \`${cli} orchestra
 below: ask, report a blocker, and finish with one worker_done; it needs no progress mail unless
 the task asks. Any send between you and it wakes it, status included; your progress goes in
 task-update --note, which never wakes. ${AGENT_MAIL_ANSWER_RULE}
-${windowsSandboxLine(cli, params.runsOnNativeWindows)}Do only this task, yourself: no subagents or helper workers unless the task asks.
+${windowsSandboxLine(cli, params.runsOnNativeWindows)}Do only this task. Break it into pieces and delegate them to your agent's own subagents (OMP: \`task\` for implementation slices, \`scout\` for read-only research, \`sonic\` for mechanical edits, \`reviewer\` for review). Do not start helper workers (Orca worktrees) unless the task asks.
 Terminals you open with \`${cli} terminal create\` or \`split\` close with this worker; add --keep-open to one the user keeps.
 
 === CLI COMMANDS ===
