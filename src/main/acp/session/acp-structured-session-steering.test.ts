@@ -591,6 +591,21 @@ describe('OMP human steering', () => {
     expect(chat.methods()).toEqual([PROMPT, EXTENSION, CANCEL, PROMPT])
   })
 
+  it('does not cancel or replay a human Steer after a malformed reply', async () => {
+    const chat = await openChat(STEERING)
+    const result = await chat.rig.send('My delivery is uncertain.').result
+    if (!result.ok || !('queued' in result.value)) {
+      throw new Error('Expected an active-turn Steer card')
+    }
+    chat.agent.reply(await chat.request(EXTENSION), {})
+    const draft = result.value.queued.messageId
+    await eventually(async () => {
+      expect(await chat.submissions(draft)).toMatchObject([{ dispatchState: 'unknown' }])
+    })
+    await chat.finish()
+    expect(chat.methods()).toEqual([PROMPT, EXTENSION])
+  })
+
   it('prompts a Send-now card exactly once if OMP needs a fresh prompt', async () => {
     const chat = await openChat(STEERING)
     const text = 'Take this queued instruction now.'

@@ -143,7 +143,12 @@ export class AcpPendingSteers {
       const reply = steeringReply.safeParse(
         await this.deps.connection.requestExtension('_session/steering', { sessionId, prompt })
       )
-      outcome = reply.success ? reply.data.outcome : 'failed'
+      if (reply.success) {
+        outcome = reply.data.outcome
+      } else if (mode === 'mail') {
+        // Keep upstream mail's fallback; only a confirmed refusal may replay a human Steer.
+        outcome = 'failed'
+      }
     } catch (error) {
       // Only the agent's own refusal proves the send was not injected; a lost reply may have been.
       outcome = error instanceof AcpAgentError ? 'failed' : 'unknown'
