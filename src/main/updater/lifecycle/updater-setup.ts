@@ -193,7 +193,8 @@ export class UpdaterSetup extends UpdaterDownloadInstall {
       })
     }
 
-    if (!app.isPackaged) {
+    // Nix owns the fork AppImage; the release updater must not replace it.
+    if (!app.isPackaged || process.platform === 'linux') {
       return
     }
 
