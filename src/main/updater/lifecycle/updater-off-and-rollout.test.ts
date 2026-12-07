@@ -53,6 +53,8 @@ vi.mock('../updater-lifecycle-diagnostics', () => ({ recordUpdaterLifecycle: vi.
 describe('updater off/team-disable cancellation and rollout-flags polling', () => {
   beforeEach(() => {
     vi.useFakeTimers()
+    // The fork pins Linux AppImages to Nix; exercise the release updater as Windows does.
+    vi.spyOn(process, 'platform', 'get').mockReturnValue('win32')
     autoUpdater.removeAllListeners()
     nativeUpdater.removeAllListeners()
     autoUpdater.checkForUpdates.mockClear()
